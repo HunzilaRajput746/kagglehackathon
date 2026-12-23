@@ -1,0 +1,43 @@
+:root{--bg:#fffaf3;--ink:#22201d;--muted:#6b655c;--brand:#e8641c;--brand2:#0f766e;--card:#fff;--line:#eadfce;--soft:#fdf1e3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;background:rgba(255,250,243,.94);border-bottom:1px solid var(--line);z-index:10}
+.nav-in{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.nav nav{display:flex;gap:18px;margin-left:auto}.nav nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.small{padding:8px 16px;font-size:.92rem}
+.hero{padding:56px 0 28px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--brand2);font-size:.82rem}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;margin:.2em 0}
+.lead{font-size:1.15rem;color:#453f37}.muted{color:var(--muted)}.note{font-size:.9rem;color:var(--muted)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.hero-card,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(120,72,20,.08)}
+.pet-emoji{font-size:3.2rem}.ticks{padding-left:1.1em}
+.meter,.progress{height:12px;background:#f0e2cf;border-radius:999px;overflow:hidden;margin:10px 0}
+.meter span,.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:999px;transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats strong{display:block;font-size:1.6rem;color:var(--brand)}.stats span{color:var(--muted);font-size:.9rem}
+.section{padding:44px 20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label,.donate label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.93rem}
+.form .wide{grid-column:1/-1}
+input,select,textarea{padding:10px 12px;border:1px solid #d8c9ae;border-radius:10px;font:inherit;background:#fff;width:100%}
+textarea{resize:vertical}
+.score-row{display:flex;gap:28px;margin:14px 0}.score-row .big{display:block;font-size:2rem;font-weight:800;color:var(--brand)}
+.score-row small{color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tier{border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#fff;cursor:pointer;font:inherit}
+.tier strong{display:block;font-size:1.25rem}.tier.rec{border-color:var(--brand);background:var(--soft)}
+.tier em{display:block;font-style:normal;color:var(--brand);font-weight:800;font-size:.78rem;text-transform:uppercase}
+.tag{background:var(--soft);color:var(--brand);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800;vertical-align:middle}
+.donate{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.certificate{margin-top:18px;border:2px dashed var(--brand2);border-radius:14px;padding:18px;text-align:center;background:#f2fbf9}
+.sample h3{margin:.2em 0}.sample .emoji{font-size:2.4rem}
+footer{border-top:1px solid var(--line);padding:28px 0;margin-top:20px;background:#fff}
+@media(max-width:860px){.hero-grid,.create-grid,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.tiers{grid-template-columns:repeat(2,1fr)}}
+@media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;inset:40px auto auto 40px}}

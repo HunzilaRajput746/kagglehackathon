@@ -1,0 +1,21 @@
+# Competition data — never redistribute, never commit
+data/
+*.csv
+/kaggle/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
