@@ -68,16 +68,16 @@ function donorMatch(p){
 }
 function storyText(p){
   const risk = Math.round(longStayRisk(p)*100);
-  return `Meet ${p.name} 🐾\n\n${p.description||""}\n\n${p.name} has been waiting ${p.waiting} days for a home. Our model estimates a ${risk}% chance ${p.name} waits 31+ days without extra help — so we are funding the essentials first: ${TIERS.find(t=>t.amount===recommendedTier(p)).label.toLowerCase()} (RM${recommendedTier(p)}).\n\nEvery contribution is itemised and tracked publicly. Sponsor a week of care, share this post, or adopt — all three change ${p.name}'s odds.`;
+  return `Meet ${p.name}\n\n${p.description||""}\n\n${p.name} has been waiting ${p.waiting} days for a home. Our model estimates a ${risk}% chance ${p.name} waits 31+ days without extra help — so we are funding the essentials first: ${TIERS.find(t=>t.amount===recommendedTier(p)).label.toLowerCase()} (RM${recommendedTier(p)}).\n\nEvery contribution is itemised and tracked publicly. Sponsor a week of care, share this post, or adopt — all three change ${p.name}'s odds.`;
 }
 function waText(p){
-  return `🐾 ${p.name} has waited ${p.waiting} days for a home. RM${recommendedTier(p)} covers ${TIERS.find(t=>t.amount===recommendedTier(p)).label.toLowerCase()}. Sponsor or share: [campaign link]`;
+  return `${p.name} has waited ${p.waiting} days for a home. RM${recommendedTier(p)} covers ${TIERS.find(t=>t.amount===recommendedTier(p)).label.toLowerCase()}. Sponsor or share: [campaign link]`;
 }
 function renderResult(p){
   current = p; raised = 0; goal = NEED_GOAL[p.need]||200;
   const risk = longStayRisk(p), urg = urgency(p), rec = recommendedTier(p);
   $("#result").hidden = false;
-  $("#r-title").textContent = `${p.species==="dog"?"🐶":"🐈"} ${p.name}'s campaign`;
+  $("#r-title").textContent = `${p.name}'s campaign`;
   $("#r-urgency").textContent = urg;
   $("#r-risk").textContent = Math.round(risk*100)+"%";
   $("#r-photo").textContent = photoScore(p);
@@ -121,13 +121,13 @@ function renderSamples(){
   const ranked = [...SAMPLES].sort((a,b)=>urgency(b)-urgency(a));
   $("#sample-list").innerHTML = ranked.map(p=>`
     <article class="card sample">
-      <div class="emoji">${p.species==="dog"?"🐶":"🐈"}</div>
+      <div class="monogram" aria-hidden="true">${p.name.charAt(0)}</div>
       <h3>${p.name} <span class="tag">fictional</span></h3>
       <p class="muted">Waiting ${p.waiting} days · need: ${p.need}</p>
       <div class="meter"><span style="width:${urgency(p)}%"></span></div>
       <p><strong>${urgency(p)}/100 urgency</strong> · long-stay risk ${Math.round(longStayRisk(p)*100)}%</p>
       <p>${p.description}</p>
-      <p><strong>Recommended: RM${recommendedTier(p)}</strong></p>
+      <p class="rec-line"><strong>Recommended: RM${recommendedTier(p)}</strong></p>
     </article>`).join("");
 }
 async function init(){

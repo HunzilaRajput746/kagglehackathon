@@ -7,7 +7,7 @@ PawSponsor scores each rescue pet's long-stay risk P(wait 31+ days) with a trans
 
 ## Demo honesty
 - All pets/donors in the demo are **fictional**; checkout is **simulated** (sandbox) — no real money moves.
-- `model.json` currently in this repo was trained on **clearly-labelled synthetic data** (pipeline proof). Before submission it must be retrained on the official Kaggle starter data via `train_model.py` / the Kaggle notebook, which auto-detects the real CSV and flips `is_synthetic` to `false`.
+- `model.json` in this repo is trained on the **official PetFinder Adoption Prediction starter data** (14,993 rows, `is_synthetic: false`), produced by the Kaggle notebook run. Best benchmark HistGradientBoosting ROC-AUC 0.6628; logistic regression (0.6211) coefficients are deployed for zero-cost in-browser inference. Donor-matching data remains clearly-labelled synthetic demo logic.
 - We never scrape or query the live PetFinder.my site/app. Competition data is never redistributed in this repo.
 
 ## Run locally

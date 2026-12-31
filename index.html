@@ -3,179 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PawSponsor — AI fundraising for shelter pets</title>
-<meta name="description" content="PawSponsor helps shelters and rescuers raise funds for the pets most likely to wait longest, using transparent ML urgency scoring and WhatsApp-ready campaign packs.">
+<title>PawSponsor — Fund the pets who wait longest</title>
+<meta name="description" content="PawSponsor scores rescue pets' long-stay risk with a transparent ML model trained on 14,993 official PetFinder profiles, itemises their needs into small donation tiers, and generates a WhatsApp-ready campaign pack — at near-zero running cost.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#create">Skip to campaign builder</a>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">🐾 PawSponsor</a>
-    <nav>
-      <a href="#how">How it works</a><a href="#create">Create campaign</a>
-      <a href="#campaigns">Campaigns</a><a href="#cost">Cost</a><a href="#trust">Trust &amp; safety</a>
+    <a class="brand" href="#top" aria-label="PawSponsor home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="15.5" r="4.6" fill="currentColor"/><circle cx="5.2" cy="10.4" r="2.1" fill="currentColor"/><circle cx="9.3" cy="6.6" r="2.2" fill="currentColor"/><circle cx="14.7" cy="6.6" r="2.2" fill="currentColor"/><circle cx="18.8" cy="10.4" r="2.1" fill="currentColor"/></svg>
+      PawSponsor
+    </a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#cost">Cost</a>
+      <a href="#trust">Trust</a>
     </nav>
-    <a class="btn small" href="#create">Start a campaign</a>
+    <a class="btn btn-small" href="#create">Create a campaign</a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">PetFinder.my AI Fur Good · Kaggle hackathon entry</p>
-      <h1>The pets who wait longest should be funded first.</h1>
-      <p class="lead">PawSponsor scores every rescue pet's long-stay risk with a transparent machine-learning model, turns its real needs into small itemised donation tiers, and generates a WhatsApp-ready campaign pack in seconds — at near-zero running cost.</p>
-      <div class="cta-row">
-        <a class="btn" href="#create">Create a campaign</a>
-        <a class="btn ghost" href="#campaigns">See demo campaigns</a>
-      </div>
-      <p class="note">Demo build: all pets, donors and payments on this page are <strong>fictional / simulated</strong>. No real money moves here.</p>
+  <!-- Hero -->
+  <section class="hero wrap">
+    <p class="eyebrow">PetFinder.my AI Fur Good · Kaggle hackathon</p>
+    <h1>The pets who wait longest<br>should be funded first.</h1>
+    <p class="lead">PawSponsor estimates each rescue pet's risk of a long shelter stay, turns its real needs into small itemised donation tiers, and writes a WhatsApp-ready campaign pack — in seconds, in the browser, at near-zero running cost.</p>
+    <div class="cta-row">
+      <a class="btn" href="#create">Try the live demo</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
-    <div class="hero-card" aria-label="Example urgency score">
-      <div class="pet-emoji">🐈</div>
-      <h3>Milo — waiting 74 days</h3>
-      <p class="muted">Fictional demo pet</p>
-      <div class="meter"><span style="width:82%"></span></div>
-      <p><strong>82 / 100 urgency</strong> · long-stay risk 78%</p>
-      <ul class="ticks">
-        <li>RM20 — food for one week</li>
-        <li>RM120 — vaccination + deworming</li>
-        <li>RM250 — neutering</li>
-      </ul>
-      <p class="note">Small, concrete asks convert better than one large vague goal.</p>
+    <p class="fineprint">Demo build — every pet, donor and payment on this page is fictional or simulated. No real money moves here.</p>
+
+    <dl class="metrics" aria-label="Model and cost metrics">
+      <div><dt>14,993</dt><dd>official PetFinder profiles trained on</dd></div>
+      <div><dt>0.663</dt><dd>ROC-AUC, best benchmark model*</dd></div>
+      <div><dt>RM20–250</dt><dd>itemised tiers, from a week of food to neutering</dd></div>
+      <div><dt>&lt; $2</dt><dd>estimated cost per 1,000 users</dd></div>
+    </dl>
+    <p class="fineprint">*HistGradientBoosting, 5-fold cross-validation. A transparent logistic-regression model (ROC-AUC 0.621) is deployed in-browser so every score can be explained coefficient by coefficient.</p>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="wrap section">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, no ad spend</h2>
+    <div class="grid3">
+      <article class="step">
+        <span class="step-num">01</span>
+        <h3>Score the wait</h3>
+        <p>A model trained on the official competition data estimates the probability a pet waits 31+ days — from age, health, sterilisation, photo count and description quality. Urgency blends that risk with days already waiting and medical need.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">02</span>
+        <h3>Itemise the need</h3>
+        <p>Donors fund a named item, not a vague goal: RM20 for a week of food, RM120 for vaccination, RM250 for neutering. The recommended tier follows the pet's actual need and risk.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">03</span>
+        <h3>Share where people are</h3>
+        <p>PawSponsor writes the campaign story and a ready-to-send WhatsApp message. Rescuers reach their own community — no new app for donors to install.</p>
+      </article>
     </div>
-  </div>
-  <div class="wrap stats">
-    <div><strong>14,993</strong><span>starter pet profiles the model design is built for</span></div>
-    <div><strong>RM20</strong><span>smallest itemised tier — one week of food</span></div>
-    <div><strong>&lt; $2</strong><span>estimated hosting + inference per 1,000 users*</span></div>
-    <div><strong>$0</strong><span>paid APIs used by this demo</span></div>
-  </div>
-</section>
+  </section>
 
-<section id="how" class="wrap section">
-  <h2>How it works</h2>
-  <div class="grid3">
-    <article class="card"><h3>1 · Score the wait</h3><p>A logistic-regression model (coefficients shipped in <code>model.json</code>, trained and validated in the public Kaggle notebook) estimates P(pet waits 31+ days) from age, breed mix, health, sterilisation, photo count and description quality. Urgency blends that risk with days already waiting and medical need.</p></article>
-    <article class="card"><h3>2 · Itemise the need</h3><p>Instead of “please donate”, donors fund a named item: food, vaccination, neutering or boarding. The recommended tier is chosen from the pet's actual need and risk, so every ringgit has a visible job.</p></article>
-    <article class="card"><h3>3 · Share on WhatsApp</h3><p>PawSponsor writes the campaign story and a ready-to-send WhatsApp message. Rescuers share where their community already is — no ad spend, no new app to install.</p></article>
-  </div>
-</section>
+  <!-- Create -->
+  <section id="create" class="wrap section">
+    <p class="eyebrow">Live demo</p>
+    <h2>Create a rescue campaign</h2>
+    <p class="section-lead">Scoring runs entirely in your browser from <code>model.json</code>. Nothing is uploaded.</p>
 
-<section id="create" class="wrap section">
-  <h2>Create a rescue campaign</h2>
-  <p class="muted">Fill in the pet's details. Scoring runs entirely in your browser — nothing is uploaded.</p>
-  <div class="create-grid">
-    <form id="campaign-form" class="card form">
-      <label>Pet name <input required name="name" maxlength="40" placeholder="e.g. Milo" value="Milo"></label>
-      <label>Species
-        <select name="species"><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
-      <label>Age (months) <input required type="number" name="age" min="0" max="240" value="18"></label>
-      <label>Breed type
-        <select name="breed"><option value="mixed">Mixed breed</option><option value="pure">Pure / known breed</option></select></label>
-      <label>Gender
-        <select name="gender"><option value="male">Male</option><option value="female">Female</option></select></label>
-      <label>Sterilised
-        <select name="sterilized"><option value="0">No</option><option value="1">Yes</option></select></label>
-      <label>Vaccinated
-        <select name="vaccinated"><option value="0">No</option><option value="0.5">Unknown</option><option value="1">Yes</option></select></label>
-      <label>Dewormed
-        <select name="dewormed"><option value="0">No</option><option value="0.5">Unknown</option><option value="1">Yes</option></select></label>
-      <label>Health
-        <select name="health"><option value="0">Healthy</option><option value="1">Minor issue</option><option value="2">Serious issue</option></select></label>
-      <label>Fur length
-        <select name="fur"><option value="0">Short</option><option value="1">Medium</option><option value="2">Long</option></select></label>
-      <label>Photo count <input type="number" name="photos" min="0" max="20" value="2"></label>
-      <label>Videos <input type="number" name="videos" min="0" max="10" value="0"></label>
-      <label>Colours in coat <input type="number" name="colors" min="1" max="3" value="2"></label>
-      <label>Adoption fee (RM) <input type="number" name="fee" min="0" max="5000" value="0"></label>
-      <label>Days already waiting <input type="number" name="waiting" min="0" max="1000" value="74"></label>
-      <label>Main need right now
-        <select name="need">
-          <option value="food">Food</option><option value="vaccination">Vaccination + deworming</option>
-          <option value="neutering">Neutering</option><option value="boarding">Boarding / shelter stay</option>
-          <option value="vet">Vet treatment</option>
-        </select></label>
-      <label class="wide">Description (used for story + quality score)
-        <textarea name="description" rows="4" maxlength="2000" placeholder="Temperament, story, what this pet needs…">Gentle lap cat rescued near a market. Shy at first, then very affectionate. Litter trained and calm indoors.</textarea></label>
-      <button class="btn wide" type="submit">Score &amp; build my campaign</button>
-      <p class="note" id="model-status">Loading model…</p>
-    </form>
+    <div class="create-grid">
+      <form id="campaign-form" class="panel form">
+        <fieldset>
+          <legend>The pet</legend>
+          <div class="fields">
+            <label for="f-name">Pet name
+              <input id="f-name" required name="name" maxlength="40" placeholder="e.g. Milo" value="Milo"></label>
+            <label for="f-species">Species
+              <select id="f-species" name="species"><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
+            <label for="f-age">Age (months)
+              <input id="f-age" required type="number" name="age" min="0" max="240" value="18"></label>
+            <label for="f-breed">Breed type
+              <select id="f-breed" name="breed"><option value="mixed">Mixed breed</option><option value="pure">Pure / known breed</option></select></label>
+            <label for="f-gender">Gender
+              <select id="f-gender" name="gender"><option value="male">Male</option><option value="female">Female</option></select></label>
+            <label for="f-fur">Fur length
+              <select id="f-fur" name="fur"><option value="0">Short</option><option value="1">Medium</option><option value="2">Long</option></select></label>
+            <label for="f-colors">Colours in coat
+              <input id="f-colors" type="number" name="colors" min="1" max="3" value="2"></label>
+            <label for="f-waiting">Days already waiting
+              <input id="f-waiting" type="number" name="waiting" min="0" max="1000" value="74"></label>
+          </div>
+        </fieldset>
 
-    <div id="result" class="card result" hidden>
-      <h3 id="r-title">Campaign</h3>
-      <div class="score-row">
-        <div><span class="big" id="r-urgency">–</span><small>urgency / 100</small></div>
-        <div><span class="big" id="r-risk">–</span><small>long-stay risk</small></div>
-        <div><span class="big" id="r-photo">–</span><small>photo score / 100</small></div>
-      </div>
-      <div class="meter"><span id="r-meter"></span></div>
-      <p id="r-explain" class="muted"></p>
-      <h4>Photo fix tips</h4><ul id="r-tips"></ul>
-      <h4>Donation tiers (RM)</h4>
-      <div id="r-tiers" class="tiers"></div>
-      <h4>Donor match <span class="tag">synthetic demo logic</span></h4>
-      <p id="r-donor"></p>
-      <h4>Campaign story</h4>
-      <textarea id="r-story" rows="7" readonly></textarea>
-      <div class="cta-row">
-        <button class="btn small" id="copy-story" type="button">Copy story</button>
-        <button class="btn small ghost" id="copy-wa" type="button">Copy WhatsApp message</button>
-        <a class="btn small ghost" id="wa-link" target="_blank" rel="noopener">Share on WhatsApp</a>
-      </div>
-      <h4>Fund this campaign <span class="tag">simulated checkout</span></h4>
-      <div class="progress"><span id="r-progress"></span></div>
-      <p class="muted" id="r-progress-text"></p>
-      <form id="donate-form" class="donate">
-        <label>Your name <input name="donor" maxlength="40" placeholder="Demo donor" value="Demo Donor"></label>
-        <label>Amount (RM) <input type="number" name="amount" min="1" max="10000" value="50"></label>
-        <button class="btn" type="submit">Donate (simulated)</button>
+        <fieldset>
+          <legend>Health</legend>
+          <div class="fields">
+            <label for="f-sterilized">Sterilised
+              <select id="f-sterilized" name="sterilized"><option value="0">No</option><option value="1">Yes</option></select></label>
+            <label for="f-vaccinated">Vaccinated
+              <select id="f-vaccinated" name="vaccinated"><option value="0">No</option><option value="0.5">Unknown</option><option value="1">Yes</option></select></label>
+            <label for="f-dewormed">Dewormed
+              <select id="f-dewormed" name="dewormed"><option value="0">No</option><option value="0.5">Unknown</option><option value="1">Yes</option></select></label>
+            <label for="f-health">Health
+              <select id="f-health" name="health"><option value="0">Healthy</option><option value="1">Minor issue</option><option value="2">Serious issue</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The listing</legend>
+          <div class="fields">
+            <label for="f-photos">Photo count
+              <input id="f-photos" type="number" name="photos" min="0" max="20" value="2"></label>
+            <label for="f-videos">Videos
+              <input id="f-videos" type="number" name="videos" min="0" max="10" value="0"></label>
+            <label for="f-fee">Adoption fee (RM)
+              <input id="f-fee" type="number" name="fee" min="0" max="5000" value="0"></label>
+            <label for="f-need">Main need right now
+              <select id="f-need" name="need">
+                <option value="food">Food</option>
+                <option value="vaccination">Vaccination + deworming</option>
+                <option value="neutering">Neutering</option>
+                <option value="boarding">Boarding / shelter stay</option>
+                <option value="vet">Vet treatment</option>
+              </select></label>
+            <label class="wide" for="f-description">Description
+              <span class="hint">Used for the campaign story and quality score</span>
+              <textarea id="f-description" name="description" rows="4" maxlength="2000" placeholder="Temperament, story, what this pet needs…">Gentle lap cat rescued near a market. Shy at first, then very affectionate. Litter trained and calm indoors.</textarea></label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-block" type="submit">Score &amp; build my campaign</button>
+        <p class="fineprint" id="model-status" role="status">Loading model…</p>
       </form>
-      <p class="note">Sandbox only — no card, no real payment, no money moves.</p>
-      <div id="certificate" class="certificate" hidden>
-        <h4>🐾 PawSponsor Donor Certificate</h4>
-        <p id="cert-text"></p>
-        <button class="btn small ghost" type="button" onclick="window.print()">Print / save PDF</button>
+
+      <div id="result" class="panel result" hidden>
+        <p class="eyebrow">Your campaign</p>
+        <h3 id="r-title">Campaign</h3>
+
+        <div class="score-row">
+          <div><span class="score" id="r-urgency">–</span><span class="score-label">Urgency / 100</span></div>
+          <div><span class="score" id="r-risk">–</span><span class="score-label">Long-stay risk</span></div>
+          <div><span class="score" id="r-photo">–</span><span class="score-label">Photo score / 100</span></div>
+        </div>
+        <div class="meter" role="presentation"><span id="r-meter"></span></div>
+        <p id="r-explain" class="muted"></p>
+
+        <h4>Photo fix tips</h4>
+        <ul id="r-tips" class="ticks"></ul>
+
+        <h4>Donation tiers</h4>
+        <div id="r-tiers" class="tiers"></div>
+
+        <h4>Donor match <span class="tag">Synthetic demo logic</span></h4>
+        <p id="r-donor" class="muted"></p>
+
+        <h4>Campaign story</h4>
+        <label class="sr-only" for="r-story">Generated campaign story</label>
+        <textarea id="r-story" rows="7" readonly></textarea>
+        <div class="cta-row">
+          <button class="btn btn-small" id="copy-story" type="button">Copy story</button>
+          <button class="btn btn-small btn-ghost" id="copy-wa" type="button">Copy WhatsApp message</button>
+          <a class="btn btn-small btn-ghost" id="wa-link" target="_blank" rel="noopener">Share on WhatsApp</a>
+        </div>
+
+        <h4>Fund this campaign <span class="tag">Simulated checkout</span></h4>
+        <div class="progress" role="presentation"><span id="r-progress"></span></div>
+        <p class="muted" id="r-progress-text"></p>
+        <form id="donate-form" class="donate">
+          <label for="d-donor">Your name
+            <input id="d-donor" name="donor" maxlength="40" placeholder="Demo donor" value="Demo Donor"></label>
+          <label for="d-amount">Amount (RM)
+            <input id="d-amount" type="number" name="amount" min="1" max="10000" value="50"></label>
+          <button class="btn" type="submit">Donate (simulated)</button>
+        </form>
+        <p class="fineprint">Sandbox only — no card, no real payment, no money moves.</p>
+
+        <div id="certificate" class="certificate" hidden>
+          <p class="eyebrow">PawSponsor</p>
+          <h4>Donor certificate</h4>
+          <p id="cert-text"></p>
+          <button class="btn btn-small btn-ghost" type="button" onclick="window.print()">Print / save PDF</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="campaigns" class="wrap section">
-  <h2>Demo campaigns, ranked by urgency</h2>
-  <p class="muted">All pets below are <strong>fictional</strong>, created to demonstrate ranking. Scores are computed live by the same model.</p>
-  <div id="sample-list" class="grid3"></div>
-</section>
+  <!-- Campaigns -->
+  <section id="campaigns" class="wrap section">
+    <p class="eyebrow">Ranking demo</p>
+    <h2>Campaigns, ranked by urgency</h2>
+    <p class="section-lead">Fictional pets, scored live by the same model — the longest waits surface first.</p>
+    <div id="sample-list" class="grid3"></div>
+  </section>
 
-<section id="cost" class="wrap section">
-  <h2>Cost transparency</h2>
-  <div class="card">
-    <p><strong>Estimated running cost: under $2 per 1,000 users.</strong> Assumptions, stated plainly:</p>
-    <ul>
-      <li>Static site on a small server / free static tier: ~$0–5/month at demo scale.</li>
-      <li>Model inference runs in the donor's browser from <code>model.json</code>: $0 per prediction, no GPU, no paid API.</li>
-      <li>Story generation is template-based in-browser: $0. Production could add an LLM behind a hard spending cap, but it is not required.</li>
-      <li>Expected raise (illustrative assumption, not a promise): if 2% of 1,000 visitors give an average RM50, that is RM1,000 raised against &lt;$2 running cost.</li>
-      <li>In production, payment processing fees (e.g. ~2–3% + fixed fee) would be the dominant cost and must be disclosed to donors; this demo simulates checkout.</li>
-    </ul>
-  </div>
-</section>
+  <!-- Cost -->
+  <section id="cost" class="wrap section">
+    <p class="eyebrow">Operating cost</p>
+    <h2>Costs less than it raises</h2>
+    <div class="cost-grid">
+      <div class="cost-head">
+        <p class="cost-figure">&lt; $2</p>
+        <p class="muted">estimated hosting + inference<br>per 1,000 users</p>
+      </div>
+      <ul class="cost-list">
+        <li><strong>Static hosting</strong> — a small server or free static tier, roughly $0–5/month at demo scale.</li>
+        <li><strong>In-browser inference</strong> — the model ships as a 1 KB <code>model.json</code> and runs on the donor's device. $0 per prediction, no GPU, no paid API.</li>
+        <li><strong>Template story generation</strong> — $0. An LLM could be added behind a hard spending cap, but it is not required.</li>
+        <li><strong>Illustrative raise</strong> — if 2% of 1,000 visitors give an average of RM50, that is RM1,000 raised against under $2 of running cost. An assumption, not a promise.</li>
+        <li><strong>Production note</strong> — payment-processing fees (~2–3% + fixed fee) would become the dominant cost and must be disclosed to donors. Checkout here is simulated.</li>
+      </ul>
+    </div>
+  </section>
 
-<section id="trust" class="wrap section">
-  <h2>Trust &amp; safety</h2>
-  <div class="grid3">
-    <article class="card"><h3>No scraping, ever</h3><p>PawSponsor never scrapes or queries the live PetFinder.my site or app. Training uses only the official competition starter data on Kaggle, public external data, and clearly-labelled synthetic logs.</p></article>
-    <article class="card"><h3>Anti-fraud guards</h3><p>Duplicate-campaign checks (same pet name + species), donation rate limiting (simulated in this demo: max 5 simulated donations per 10 minutes per browser), itemised needs a shelter must confirm, and public progress totals.</p></article>
-    <article class="card"><h3>Honest ML</h3><p>The notebook reports baselines, 5-fold cross-validation, calibration and error slices. Synthetic-data metrics are labelled synthetic and never presented as real-world performance.</p></article>
-  </div>
-</section>
+  <!-- Trust -->
+  <section id="trust" class="wrap section">
+    <p class="eyebrow">Trust &amp; honesty</p>
+    <h2>Built to be checked</h2>
+    <div class="grid3">
+      <article class="step">
+        <h3>No scraping, ever</h3>
+        <p>PawSponsor never scrapes or queries the live PetFinder.my site or app. Training uses only the official competition starter data on Kaggle, plus clearly labelled synthetic logs.</p>
+      </article>
+      <article class="step">
+        <h3>Honest ML</h3>
+        <p>The notebook reports baselines, 5-fold cross-validation and calibration on 14,993 real profiles (long-stay rate 49.7%). Synthetic donor-matching logic is labelled synthetic wherever it appears.</p>
+      </article>
+      <article class="step">
+        <h3>Anti-fraud guards</h3>
+        <p>Duplicate-campaign checks, donation rate limiting (simulated here: max 5 per 10 minutes per browser), itemised needs a shelter must confirm, and public progress totals.</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><strong>PawSponsor</strong> — independent hackathon entry for PetFinder.my AI Fur Good on Kaggle. Not affiliated with or endorsed by PetFinder.my or Kaggle. Demo data is fictional; payments are simulated.</p>
-    <p class="muted">Open source (MIT). Built to run on a small server with zero paid APIs.</p>
+  <div class="wrap footer-in">
+    <p><strong>PawSponsor</strong> — independent hackathon entry for PetFinder.my AI Fur Good on Kaggle. Not affiliated with or endorsed by PetFinder.my or Kaggle.</p>
+    <p class="muted">Demo data is fictional; payments are simulated. Open source (MIT), zero paid APIs.</p>
   </div>
 </footer>
 <script src="app.js"></script>
